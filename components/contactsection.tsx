@@ -1,5 +1,6 @@
 import React from 'react';
 import { Globe, Package, ShoppingCart, ChevronRight } from 'lucide-react';
+import Image from "next/image";
 import styles from '../app/contactsection.module.css';
 
 interface EnglishBook {

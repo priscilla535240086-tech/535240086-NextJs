@@ -1,5 +1,6 @@
 import React from 'react';
 import { TrendingUp, Heart, Star, ChevronRight } from 'lucide-react';
+import Image from "next/image";
 import styles from '../app/servicesection.module.css';
 
 interface Book {
@@ -14,10 +15,10 @@ interface Book {
 
 const ServiceSection = () => {
   const newArrivals: Book[] = [
-    { id: 5, title: 'The Art of Thinking', author: 'Michael Brown', price: 'Rp 195.000', image: '📘', rating: 4.8, sold: 234 },
-    { id: 6, title: 'Science Fiction Tales', author: 'Robert Lee', price: 'Rp 165.000', image: '📕', rating: 4.6, sold: 189 },
-    { id: 7, title: 'Business Strategy', author: 'Linda Wang', price: 'Rp 285.000', image: '📗', rating: 4.9, sold: 456 },
-    { id: 8, title: 'Photography Basics', author: 'David Chen', price: 'Rp 220.000', image: '📙', rating: 4.7, sold: 312 }
+    { id: 5, title: 'Doa Perlindungan dari Kuasa Jahat', author: 'Elis Handoko', price: 'Rp 195.000', image: '/image/book1.jpg', rating: 4.8, sold: 234 },
+    { id: 6, title: 'Pengantar Metodologi Penelitian : Panduan Bagi Peneliti Pemula', author: 'Prof. Dr. Sitti Mania, M.Ag., Dr. Sulaiman Saat, M.Pd. dan Dr. Fitriani Nur,M.Pd.', price: 'Rp 165.000', image: '/image/book2.jpg', rating: 4.6, sold: 189 },
+    { id: 7, title: 'Morfologi Kota: Pengantar Studi Bentuk Fisik Kota', author: 'Ardy Maulidy Navastara', price: 'Rp 285.000', image: '/image/book3.jpg', rating: 4.9, sold: 456 },
+    { id: 8, title: 'Arsitektur Rumah Jawa : Mengungkap Filosofi Makna dan Simbologinya', author: 'Asti Musman', price: 'Rp 220.000', image: '/image/book4.jpg', rating: 4.7, sold: 312 }
   ];
 
   return (
@@ -38,7 +39,12 @@ const ServiceSection = () => {
             <div key={book.id} className={styles.card}>
               <div className={styles.cardImageWrapper}>
                 <div className={styles.cardImage}>
-                  <span className={styles.bookEmoji}>{book.image}</span>
+                  <Image 
+                    src={book.image}
+                    alt={book.title}
+                    fill
+                    style={{ objectFit: 'cover' }}
+                  />
                 </div>
                 <button className={styles.wishlistBtn}>
                   <Heart className={styles.heartIcon} />
